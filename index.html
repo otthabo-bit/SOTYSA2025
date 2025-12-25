@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote for Your Song of the Year South Africa 2025</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background: #121212; /* Dark background for elegance */
+        color: #fff;
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        text-align: center;
+        padding: 30px 20px;
+        background: #1c1c1c;
+        border-bottom: 3px solid #FFD700;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 2.5em;
+        color: #FFD700;
+        text-shadow: 1px 1px 4px #000;
+    }
+
+    .song-list {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 0 15px;
+    }
+
+    .song {
+        background: #1e1e1e;
+        border: 2px solid #FFD700;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 0 15px rgba(255,215,0,0.5);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .song:hover {
+        transform: scale(1.02);
+        box-shadow: 0 0 25px rgba(255,215,0,0.8);
+    }
+
+    .song strong {
+        font-size: 1.2em;
+        color: #FFD700;
+    }
+
+    .song button {
+        margin-right: 10px;
+        padding: 10px 16px;
+        font-weight: bold;
+        font-size: 0.95em;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        background: linear-gradient(45deg, #FFD700, #FFA500);
+        color: #000;
+        box-shadow: 0 0 5px rgba(255,215,0,0.5);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .song button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(255,215,0,0.9);
+    }
+
+    .comments {
+        margin-top: 15px;
+    }
+
+    .comment-input input, .comment-input textarea {
+        width: 90%;
+        padding: 8px;
+        margin-bottom: 5px;
+        border-radius: 5px;
+        border: none;
+        outline: none;
+        background: #222;
+        color: #FFD700;
+    }
+
+    .special-code {
+        text-align: center;
+        margin-top: 25px;
+        color: #FFD700;
+    }
+
+    .special-code input {
+        padding: 10px;
+        border-radius: 6px;
+        border: none;
+        outline: none;
+        width: 200px;
+        text-align: center;
+        background: #222;
+        color: #FFD700;
+    }
+
+    .special-code button {
+        padding: 10px 16px;
+        margin-left: 8px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        background: linear-gradient(45deg, #FF8C00, #FFD700);
+        color: #000;
+        box-shadow: 0 0 8px rgba(255,215,0,0.7);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .special-code button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(255,215,0,0.9);
+    }
+
+    .admin-panel {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 25px;
+        background: #1e1e1e;
+        border-radius: 12px;
+        border: 2px solid #FFD700;
+        box-shadow: 0 0 25px rgba(255,215,0,0.7);
+        display: none;
+    }
+
+    .admin-panel h2 {
+        text-align: center;
+        color: #FFD700;
+    }
+
+    ul {
+        max-height: 120px;
+        overflow-y: auto;
+        padding-left: 15px;
+    }
+
+    ul li {
+        margin-bottom: 5px;
+        color: #fff8dc;
+    }
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>Vote for Your Song of the Year South Africa 2025 🎵</h1>
+</header>
+
+<div class="song-list" id="songList">
+    <!-- Songs will be dynamically inserted here -->
+</div>
+
+<div class="special-code">
+    <h3>Paid Vote? Enter Your Special Code:</h3>
+    <input type="text" id="paidCode" placeholder="Enter code here">
+    <button onclick="applyPaidCode()">Submit</button>
+</div>
+
+<div class="admin-panel" id="adminPanel">
+    <h2>Voting Results (Admin Only)</h2>
+    <div id="results"></div>
+</div>
+
+<script>
+    const password = "2025Reya2026"; // Admin password
+
+    // Songs list
+    const songs = [
+        "CIZA, Jazzworx & Thukuthela-Isaka(6am)",
+        "Sam Deep ft Nia Pearl, Boohle & Mano-Shela",
+        "Yanga Chief-What If (Mngani)",
+        "Nontokozo Mkhize-Esandleni",
+        "King Monada-Depression",
+        "Umafikizolo-Uyoncengwa Unyoko",
+        "Tyla-Chanel",
+        "Shebeshxt , Naqua SA , Zee Nxumalo, Slidoo Man - Rato Laka",
+        "Zee Nxumalo · TBO · PYY Log Drum King · DJ Tearz · Dr Thulz-Ngisakuthanda",
+        "Tribby Wadi Bhozza ft. Zoli White Smoke & SmeezyOn The Beat-Perebere (Mechene)",
+        "Real k ft. Natiey Lepaka, Nova sa style & Westboy- 10 Gram",
+        "Mr Pilato, Ego Slimflow & Tebogo G Mashego ft. DJ Maphorisa & EL Mai Muziq-Nkhethe ko khethe",
+        "Kharishma, DJ Angelo and Buddy Sax ft. Dj Janisto-Wa Inama"
+    ];
+
+    // Initialize votes and comments from localStorage
+    let votes = JSON.parse(localStorage.getItem("votes")) || {};
+    let comments = JSON.parse(localStorage.getItem("comments")) || {};
+    let usedFreeVote = JSON.parse(localStorage.getItem("usedFreeVote")) || false;
+    let appliedPaidCode = false;
+
+    function renderSongs() {
+        const songListDiv = document.getElementById("songList");
+        songListDiv.innerHTML = "";
+        songs.forEach((song, index) => {
+            const songDiv = document.createElement("div");
+            songDiv.className = "song";
+            songDiv.innerHTML = `
+                <strong>${song}</strong><br><br>
+                <button onclick="vote(${index}, 1)">Free Vote (1)</button>
+                <button onclick="redirectToWhatsApp(${index})">Paid Vote (R30 = 10 votes)</button>
+                <div class="comments">
+                    <div>Comments:</div>
+                    <ul id="commentList${index}">
+                        ${comments[index] ? comments[index].map(c => `<li>${c.name}: ${c.comment}</li>`).join("") : ""}
+                    </ul>
+                    <div class="comment-input">
+                        <input type="text" id="name${index}" placeholder="Your Name">
+                        <textarea id="comment${index}" placeholder="Your Comment"></textarea>
+                        <button onclick="addComment(${index})">Add Comment</button>
+                    </div>
+                </div>
+            `;
+            songListDiv.appendChild(songDiv);
+        });
+    }
+
+    function vote(index, voteCount) {
+        if (!appliedPaidCode && usedFreeVote) {
+            alert("You have already used your free vote!");
+            return;
+        }
+        votes[index] = (votes[index] || 0) + voteCount;
+        localStorage.setItem("votes", JSON.stringify(votes));
+        if (!appliedPaidCode) {
+            usedFreeVote = true;
+            localStorage.setItem("usedFreeVote", JSON.stringify(true));
+        }
+        alert(`Your vote has been counted! (${voteCount} vote${voteCount > 1 ? "s" : ""})`);
+    }
+
+    function addComment(index) {
+        const name = document.getElementById(`name${index}`).value;
+        const commentText = document.getElementById(`comment${index}`).value;
+        if (!name || !commentText) {
+            alert("Please enter both name and comment!");
+            return;
+        }
+        comments[index] = comments[index] || [];
+        comments[index].push({name, comment: commentText});
+        localStorage.setItem("comments", JSON.stringify(comments));
+        renderSongs();
+    }
+
+    function redirectToWhatsApp(index) {
+        const phone = "27630760434"; // WhatsApp number without "+"
+        const message = encodeURIComponent("I want to buy 10 votes for my song.");
+        window.open(`https://wa.me/${phone}?text=${message}`, "_blank");
+        alert("Send a message to WhatsApp. You will receive a special code. Enter it above to get 10 votes.");
+    }
+
+    function applyPaidCode() {
+        const code = document.getElementById("paidCode").value.trim();
+        if (code === "") {
+            alert("Enter your special code!");
+            return;
+        }
+        appliedPaidCode = true;
+        localStorage.setItem("usedFreeVote", JSON.stringify(true));
+        alert("Special code applied! Now click your song to give 10 votes.");
+    }
+
+    function showAdminPanel() {
+        const input = prompt("Enter admin password:");
+        if (input !== password) {
+            alert("Incorrect password!");
+            return;
+        }
+        const adminDiv = document.getElementById("adminPanel");
+        adminDiv.style.display = "block";
+        const resultsDiv = document.getElementById("results");
+        resultsDiv.innerHTML = "";
+        songs.forEach((song, index) => {
+            resultsDiv.innerHTML += `<p><strong>${song}:</strong> ${votes[index] || 0} votes</p>`;
+        });
+    }
+
+    renderSongs();
+</script>
+
+<div style="text-align:center; margin:20px;">
+    <button onclick="showAdminPanel()">Admin Panel (Password Protected)</button>
+</div>
+
+</body>
+</html>
